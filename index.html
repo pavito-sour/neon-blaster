@@ -979,7 +979,7 @@ let frame = 0;
 let lastShot = 0;
 let lastSpawn = 0;
 let lastBossLevel = 0;
-let shieldUntil = 0;
+let shieldCharges = 0;
 let tripleUntil = 0;
 let speedUntil = 0;
 let invulnUntil = 0;
@@ -1117,7 +1117,7 @@ function updatePanel() {
     const rem = Math.ceil((ffaShieldUntil - Date.now()) / 1000);
     powers.push("ESCUDO " + rem + "s");
   }
-  if (!isFreeMove && Date.now() < shieldUntil) powers.push("ESCUDO");
+  if (!isFreeMove && shieldCharges > 0) powers.push("ESCUDO (1 ENEMIGO)");
   const totalExtra = (extraBulletsFFA || 0) + (isWaves ? (waveBonusBullets || 0) : 0);
   if (totalExtra > 0) powers.push("+" + totalExtra + " BALAS");
   if (isWaves && waveNeonBombs > 0) powers.push(waveNeonBombs + " BOMBA(S)");
@@ -1441,7 +1441,7 @@ function resetGame() {
   lastSpawn = 0;
   lastBossLevel = 0;
 
-  shieldUntil = 0;
+  shieldCharges = 0;
   ffaShieldUntil = 0;
   tripleUntil = 0;
   speedUntil = 0;
@@ -1725,7 +1725,7 @@ function drawPlayer() {
   ctx.fillStyle = "#fff";
   ctx.fillRect(x + 20, y - 5, 3, 4);
 
-  if (Date.now() < shieldUntil) {
+  if (shieldCharges > 0) {
     ctx.strokeStyle = "#00f5ff";
     ctx.lineWidth = 3;
     ctx.shadowColor = "#00f5ff";
@@ -2143,13 +2143,22 @@ function resolveBossAttack(boss) {
   }
 
   if (hit) {
-    damagePlayerOneLife();
+    damagePlayerOneLife(true);
   }
 }
 
-function damagePlayerOneLife() {
+function damagePlayerOneLife(allowShield = true) {
   if (currentMode === "ffa" || currentMode === "waves") return;
-  if (Date.now() < shieldUntil || Date.now() < invulnUntil) return;
+  if (allowShield && shieldCharges > 0) {
+    shieldCharges -= 1;
+    invulnUntil = Date.now() + 700;
+    explosion(player.x + 15, player.y + 16);
+    message = "¡ESCUDO ROTO! (1 ENEMIGO ABSORBIDO)";
+    messageUntil = Date.now() + 1600;
+    updatePanel();
+    return;
+  }
+  if (Date.now() < invulnUntil) return;
 
   lives -= 1;
   invulnUntil = Date.now() + 900;
@@ -2249,7 +2258,7 @@ function dropPower(x, y) {
 
 function collectPower(type) {
   let now = Date.now();
-  if (type === "shield") { shieldUntil = now + 8000; message = "¡ESCUDO ACTIVADO!"; }
+  if (type === "shield") { shieldCharges = 1; message = "¡ESCUDO (1 ENEMIGO)!"; }
   if (type === "life") {
     if (lives < 5) { lives++; message = "¡VIDA EXTRA!"; }
     else { message = "¡VIDAS AL MÁXIMO!"; }
@@ -2925,9 +2934,7 @@ function update() {
       if (e.type !== "boss") {
         e.dead = true;
       }
-      if (Date.now() >= shieldUntil) {
-        damagePlayerOneLife();
-      }
+      damagePlayerOneLife(true);
     }
 
     for (let b of bullets) {
@@ -2955,6 +2962,7 @@ function update() {
 
     if (e.y > 470 && e.type !== "boss") {
       e.dead = true;
+      damagePlayerOneLife(false);
     }
   }
 
