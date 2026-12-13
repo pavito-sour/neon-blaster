@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>NEON BLASTER</title>
 <style>
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
   margin: 0;
@@ -13,13 +13,15 @@ body {
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
+  overflow-x: hidden;
 }
 
 h1 {
   color: #00f5ff;
   text-shadow: 0 0 10px #00f5ff, 0 0 25px #a000ff;
-  letter-spacing: 5px;
-  margin: 20px 5px 5px;
+  letter-spacing: clamp(2px, 1.2vw, 5px);
+  font-size: clamp(24px, 6vw, 36px);
+  margin: 14px 8px 4px;
 }
 
 p { color: #c5baff; }
@@ -28,10 +30,11 @@ p { color: #c5baff; }
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 16px;
-  margin: 12px;
+  gap: 10px 16px;
+  margin: 10px auto;
+  padding: 0 8px;
   font-weight: bold;
-  font-size: 18px;
+  font-size: clamp(14px, 3.8vw, 18px);
 }
 
 #coins { color: #ffe600; }
@@ -39,8 +42,8 @@ p { color: #c5baff; }
 #accountLevelBadge { color: #00f5ff; }
 
 #xpBox {
-  width: min(460px, 92vw);
-  margin: 0 auto 12px;
+  width: min(460px, 94vw);
+  margin: 0 auto 10px;
   background: #120b2e;
   border: 1px solid #5a2da8;
   border-radius: 10px;
@@ -50,6 +53,8 @@ p { color: #c5baff; }
 .xp-header {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
   font-size: 12px;
   color: #d7ccff;
   margin-bottom: 5px;
@@ -75,10 +80,12 @@ p { color: #c5baff; }
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 14px;
-  margin: 12px;
+  gap: 8px 12px;
+  margin: 10px auto;
+  padding: 0 8px;
   color: #00f5ff;
   font-weight: bold;
+  font-size: clamp(12px, 3.2vw, 15px);
   align-items: center;
 }
 
@@ -89,7 +96,7 @@ p { color: #c5baff; }
 }
 
 .hp-bar-outer {
-  width: 110px;
+  width: min(110px, 24vw);
   height: 12px;
   background: #231444;
   border: 1px solid #00f5ff;
@@ -108,6 +115,7 @@ p { color: #c5baff; }
   position: relative;
   width: min(600px, 96vw);
   margin: auto;
+  touch-action: none;
 }
 
 canvas {
@@ -119,24 +127,27 @@ canvas {
   box-shadow: 0 0 20px #00d9ff66;
   background: #08051c;
   image-rendering: pixelated;
+  touch-action: none;
 }
 
 .upgrade-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(7, 5, 22, 0.9);
+  background: rgba(7, 5, 22, 0.92);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 16px;
+  padding: 12px;
   z-index: 10;
+  overflow-y: auto;
 }
 
 .upgrade-overlay h3 {
   margin: 0 0 6px;
   color: #ffe600;
+  font-size: clamp(15px, 4vw, 19px);
   text-shadow: 0 0 10px #ff9d00;
 }
 
@@ -144,13 +155,13 @@ canvas {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .upgrade-btn {
-  width: 170px;
-  padding: 12px;
+  width: min(170px, 42vw);
+  padding: 10px;
   margin: 0;
   background: #1a0f3d;
   border: 1px solid #00f5ff;
@@ -161,13 +172,13 @@ canvas {
 .upgrade-btn strong {
   display: block;
   color: #00f5ff;
-  font-size: 14px;
+  font-size: 13px;
   margin-bottom: 4px;
 }
 
 .upgrade-btn span {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
   color: #e4ddff;
 }
 
@@ -175,10 +186,10 @@ button, input {
   background: #a000ff;
   color: white;
   border: 1px solid #00f5ff;
-  padding: 12px 20px;
-  margin: 7px;
+  padding: 11px 16px;
+  margin: 6px;
   border-radius: 7px;
-  font-size: 15px;
+  font-size: clamp(13px, 3.6vw, 15px);
 }
 
 button {
@@ -188,13 +199,11 @@ button {
 
 button:hover {
   background: #d000ff;
-  transform: scale(1.03);
 }
 
 button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-  transform: none;
 }
 
 input {
@@ -202,12 +211,13 @@ input {
   outline: none;
   text-align: center;
   max-width: 260px;
+  width: 80%;
 }
 
 .screen {
   width: min(600px, 96vw);
-  margin: 15px auto;
-  padding: 18px;
+  margin: 12px auto;
+  padding: clamp(12px, 3.5vw, 18px);
   border: 1px solid #00f5ff;
   border-radius: 12px;
   background: #100a2c;
@@ -217,6 +227,8 @@ input {
 .screen h2 {
   color: #00f5ff;
   text-shadow: 0 0 10px #00f5ff;
+  font-size: clamp(18px, 4.8vw, 24px);
+  margin-top: 4px;
 }
 
 .hidden { display: none !important; }
@@ -225,6 +237,7 @@ input {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   border: 1px solid #512b88;
   border-radius: 8px;
@@ -246,15 +259,16 @@ input {
 .small {
   font-size: 12px;
   color: #c5baff;
+  padding: 0 6px;
 }
 
 .name-box {
-  margin: 10px auto 14px;
+  margin: 10px auto 12px;
 }
 
 .name-box label {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   color: #00f5ff;
   font-weight: bold;
   margin-bottom: 4px;
@@ -274,18 +288,18 @@ input {
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 18px auto 8px;
+  gap: 10px;
+  margin: 14px auto 8px;
   max-width: 500px;
 }
 .menu-card {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 145px;
+  min-height: 126px;
   width: 100%;
   margin: 0;
-  padding: 14px 10px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -313,9 +327,9 @@ input {
 .menu-card .card-title {
   display: block;
   color: #fff;
-  font-size: 17px;
+  font-size: clamp(13px, 3.8vw, 17px);
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
   text-shadow: 0 2px 8px #000, 0 0 9px #00dfff;
 }
 .menu-card .card-subtitle {
@@ -330,12 +344,12 @@ input {
 .menu-card.mode-hard::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20130%20120%22%3E%0A%20%20%20%20%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%23ff477e%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d1c67%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%22130%22%20height%3D%22120%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M12%2082%20L42%2028%20L65%2018%20L88%2028%20L118%2082%20L83%2068%20L65%2048%20L47%2068%20Z%22%20fill%3D%22%238d1c67%22%20stroke%3D%22%23ff477e%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%20%20%3C/svg%3E"); }
 .menu-card.mode-hardcore::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20130%20120%22%3E%0A%20%20%20%20%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%23bd75ff%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2344208c%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%22130%22%20height%3D%22120%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M10%2088%20L30%2048%20L48%2055%20L65%208%20L82%2055%20L100%2048%20L120%2088%20L80%2076%20L65%2058%20L50%2076%20Z%22%20fill%3D%22%2344208c%22%20stroke%3D%22%23bd75ff%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%20%20%3C/svg%3E"); }
 .menu-card.mode-ffa {
-  min-height: 120px;
+  min-height: 112px;
   border-color: #ff9d00;
   background-color: #26122d;
 }
 .menu-card.mode-waves {
-  min-height: 120px;
+  min-height: 112px;
   border-color: #ff247f;
   background-color: #2b0f2a;
 }
@@ -347,12 +361,84 @@ input {
   border-color: #ff5cf4;
   background-color: #271038;
 }
-#mainMenu { padding: 18px 14px 22px; }
-#mainMenu > p { margin-bottom: 8px; }
+
+/* CONTROLES TÁCTILES PARA MÓVIL Y TABLET */
+.touch-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(600px, 96vw);
+  margin: 12px auto 6px;
+  padding: 6px 10px;
+  touch-action: none;
+  user-select: none;
+}
+
+.touch-stick-base {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: rgba(24, 14, 56, 0.88);
+  border: 2px solid #00f5ff;
+  box-shadow: 0 0 14px rgba(0, 245, 255, 0.25);
+  flex-shrink: 0;
+  touch-action: none;
+}
+
+.touch-stick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  margin-top: -23px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8cf9ff, #00a8ff);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px #00f5ff;
+  pointer-events: none;
+}
+
+.touch-action-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.touch-fire-btn {
+  width: 96px;
+  height: 96px;
+  margin: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff4d94, #a000ff);
+  border: 2px solid #00f5ff;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 16px rgba(255, 36, 127, 0.45);
+  touch-action: none;
+}
+
+.touch-bomb-btn {
+  margin: 0;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+  background: #ff5500;
+  border: 1px solid #ffe600;
+  touch-action: none;
+}
+
 @media (max-width: 390px) {
   .menu-grid { gap: 8px; }
-  .menu-card { min-height: 130px; }
-  .menu-card .card-title { font-size: 14px; }
+  .menu-card { min-height: 118px; }
+  .menu-card .card-title { font-size: 13px; }
+  .touch-stick-base { width: 104px; height: 104px; }
+  .touch-fire-btn { width: 86px; height: 86px; }
 }
 </style>
 </head>
@@ -370,7 +456,7 @@ input {
 <div id="xpBox">
   <div class="xp-header">
     <span id="xpLabel">XP: 0 / 15</span>
-    <span id="passNextLabel">+1💎 cada nivel · +20🪙 cada 3 nv</span>
+    <span id="passNextLabel">+1💎 cada 10 nv · +20🪙 cada 3 nv</span>
   </div>
   <div class="xp-bar-outer">
     <div id="xpBarFill" class="xp-bar-inner"></div>
@@ -388,7 +474,7 @@ input {
   </div>
 
   <div class="pass-info">
-    <strong>PASE DE NIVEL (MÁX. NV. 100):</strong> Cada subida de nivel te da <strong>+1 gema</strong> · Cada <strong>3 niveles</strong> ganas <strong>+20 monedas</strong> · Cada <strong>20 niveles</strong> ganas una skin del pase · En <strong>Nv. 100</strong> desbloqueas <strong>Nave admin</strong> arcoíris.
+    <strong>PASE DE NIVEL (MÁX. NV. 100):</strong> <strong>+1 gema cada 10 niveles</strong> · <strong>+20 monedas cada 3 niveles</strong> · Cada <strong>20 niveles</strong> ganas una skin del pase · En <strong>Nv. 100</strong> desbloqueas <strong>Nave admin</strong> arcoíris.
   </div>
 
   <div class="menu-grid">
@@ -414,12 +500,12 @@ input {
 
     <button class="menu-card mode-ffa" onclick="startGame('ffa')">
       <span class="card-title">⚔️ TODOS CONTRA TODOS</span>
-      <span class="card-subtitle">Mapa libre · Ratón · Tabla de kills · Mejoras cada 5 bajas</span>
+      <span class="card-subtitle">Mapa libre · Ratón/Táctil · Mejoras cada 5 bajas</span>
     </button>
 
     <button class="menu-card mode-waves" onclick="startGame('waves')">
       <span class="card-title">🌊 MODO OLEADAS</span>
-      <span class="card-subtitle">Movimiento libre · Monstruos fuertes · Mejora cada 2 oleadas · Boss cada 10</span>
+      <span class="card-subtitle">Boss cada 5 oleadas · Power-ups de partida · Mejora cada 2 oleadas</span>
     </button>
 
     <button class="menu-card mode-shop" onclick="openShop()">
@@ -433,7 +519,7 @@ input {
     </button>
   </div>
 
-  <p class="small" id="controlsHint">1000 puntos = +10 XP y +1 Gema · Cada subida de nivel = +1 Gema · WASD o flechas para moverte · Espacio para disparar</p>
+  <p class="small" id="controlsHint">100 puntos = +1 XP · 1000 puntos = +1 Gema · 1 Gema cada 10 niveles · Teclado o controles táctiles</p>
 </div>
 
 <!-- TIENDA -->
@@ -480,6 +566,7 @@ input {
     </span>
     <span id="level">NIVEL: 1</span>
     <span id="powerStatus">PODER: NINGUNO</span>
+    <button id="btnUseWaveBomb" class="hidden" onclick="triggerWaveNeonBomb()" style="padding:5px 11px;margin:0;font-size:12px;background:#ff5500;">💣 BOMBA NEÓN (0)</button>
   </div>
 
   <div class="canvas-box">
@@ -488,7 +575,7 @@ input {
     <!-- SELECTOR DE MEJORA (CADA 5 KILLS EN FFA / CADA 2 OLEADAS EN OLEADAS) -->
     <div id="upgradeModal" class="upgrade-overlay hidden">
       <h3 id="upgradeTitle">⚡ ¡MEJORA DESBLOQUEADA!</h3>
-      <p class="small" style="margin:0 0 8px;">Elige una mejora para tu nave:</p>
+      <p class="small" style="margin:0 0 6px;">Elige una mejora para tu nave:</p>
       <div class="upgrade-cards">
         <button class="upgrade-btn" onclick="applyFFAUpgrade('hp')">
           <strong>❤️ +35 VIDA MÁX</strong>
@@ -504,9 +591,41 @@ input {
         </button>
       </div>
     </div>
+
+    <!-- SELECTOR DE POWER-UP PERMANENTE DE PARTIDA AL MATAR UN BOSS EN OLEADAS -->
+    <div id="bossRewardModal" class="upgrade-overlay hidden">
+      <h3 id="bossRewardTitle">👑 ¡BOSS ELIMINADO!</h3>
+      <p class="small" style="margin:0 0 6px;">Elige un power-up para toda esta partida:</p>
+      <div class="upgrade-cards">
+        <button class="upgrade-btn" onclick="applyBossMatchPowerUp('hp100')">
+          <strong>❤️ +100 DE VIDA</strong>
+          <span>+100 vida máxima y +100 HP para toda la partida</span>
+        </button>
+        <button class="upgrade-btn" onclick="applyBossMatchPowerUp('bullets3')">
+          <strong>🔫 +3 BALAS</strong>
+          <span>+3 balas extra por disparo toda la partida</span>
+        </button>
+        <button class="upgrade-btn" onclick="applyBossMatchPowerUp('bomb')">
+          <strong>💣 BOMBA NEÓN</strong>
+          <span>+2 bombas neón usables en la partida (tecla B / botón)</span>
+        </button>
+      </div>
+    </div>
   </div>
 
-  <p id="activeControls">WASD / FLECHAS: MOVERSE | ESPACIO: DISPARAR</p>
+  <!-- CONTROLES TÁCTILES PARA MÓVIL / TABLET -->
+  <div id="touchControls" class="touch-controls">
+    <div id="touchStick" class="touch-stick-base" aria-label="Mover nave">
+      <div id="touchKnob" class="touch-stick-knob"></div>
+    </div>
+
+    <div class="touch-action-group">
+      <button id="touchBombBtn" class="touch-bomb-btn hidden" type="button" onclick="triggerWaveNeonBomb()">💣 BOMBA (0)</button>
+      <button id="touchFireBtn" class="touch-fire-btn" type="button">🔥 DISPARAR</button>
+    </div>
+  </div>
+
+  <p class="small" id="activeControls">WASD / FLECHAS o STICK: MOVERSE · ESPACIO / BOTÓN: DISPARAR</p>
   <button onclick="returnToMenu()">VOLVER AL MENÚ</button>
 </div>
 
@@ -601,15 +720,16 @@ function syncLevelUnlocks() {
 }
 
 function grantAccountXp(amount) {
-  if (amount <= 0) return { levelsGained: 0, bonusCoins: 0, newSkins: [] };
+  if (amount <= 0) return { levelsGained: 0, bonusCoins: 0, bonusGems: 0, newSkins: [] };
   let levelsGained = 0;
   let bonusCoins = 0;
+  let bonusGems = 0;
   const newSkins = [];
 
   if (accountLevel >= 100) {
     accountLevel = 100;
     accountXp = 0;
-    return { levelsGained: 0, bonusCoins: 0, newSkins: [] };
+    return { levelsGained: 0, bonusCoins: 0, bonusGems: 0, newSkins: [] };
   }
 
   accountXp += amount;
@@ -621,7 +741,10 @@ function grantAccountXp(amount) {
       accountLevel += 1;
       levelsGained += 1;
 
-      gems += 1;
+      if (accountLevel % 10 === 0) {
+        gems += 1;
+        bonusGems += 1;
+      }
 
       if (accountLevel % 3 === 0) {
         coins += 20;
@@ -644,7 +767,7 @@ function grantAccountXp(amount) {
     accountXp = 0;
   }
 
-  return { levelsGained, bonusCoins, newSkins };
+  return { levelsGained, bonusCoins, bonusGems, newSkins };
 }
 
 function getRainbowColor(shift = 0) {
@@ -693,10 +816,10 @@ function updateEconomyUI() {
   }
 
   const nextThree = Math.ceil((accountLevel + 1) / 3) * 3;
-  const nextTwenty = Math.ceil((accountLevel + 1) / 20) * 20;
+  const nextTen = Math.ceil((accountLevel + 1) / 10) * 10;
   document.getElementById("passNextLabel").textContent = accountLevel >= 100
     ? "¡Nave admin desbloqueada!"
-    : `+1💎 cada nv · +20🪙 en Nv.${Math.min(100, nextThree)} · Skin en Nv.${Math.min(100, nextTwenty)}`;
+    : `+1💎 en Nv.${Math.min(100, nextTen)} · +20🪙 en Nv.${Math.min(100, nextThree)}`;
 
   const btnGemToCoin = document.getElementById("btnGemToCoin");
   const btnCoinToGem = document.getElementById("btnCoinToGem");
@@ -837,11 +960,13 @@ const WORLD_W = 2400;
 const WORLD_H = 1800;
 
 let player, bullets, enemies, particles, stars, powerUps;
-let bots, ffaBullets, kills, nextUpgradeKills, choosingUpgrade, extraBulletsFFA, ffaShieldUntil;
-let waveNumber, waveMonstersRemaining, waveMonstersToSpawn, waveSpawnTimer, waveBossActive, waveBossSpawnedForCurrent;
-let camX, camY, mouseScreenX = 300, mouseScreenY = 200, mouseDown = false;
+let bots, ffaBullets, kills, nextUpgradeKills, choosingUpgrade, choosingBossReward, extraBulletsFFA, waveBonusBullets, waveNeonBombs, ffaShieldUntil;
+let waveNumber, waveMonstersRemaining, waveMonstersToSpawn, waveSpawnTimer, waveBossActive, pendingWaveUpgradeAfterBoss;
+let camX, camY, mouseScreenX = 300, mouseScreenY = 200, mouseDown = false, touchFireActive = false;
+let stickDx = 0, stickDy = 0, stickPointerId = null;
 let bossCount = 0;
 let score = 0;
+let lastHundredMilestone = 0;
 let lastThousandMilestone = 0;
 let matchGemsEarned = 0;
 let matchXpEarned = 0;
@@ -877,32 +1002,71 @@ stars = Array.from({ length: 140 }, () => ({
   size: Math.random() * 2.2 + 1
 }));
 
+function isPausedForModal() {
+  return choosingUpgrade || choosingBossReward;
+}
+
+function resetTouchControls() {
+  stickDx = 0;
+  stickDy = 0;
+  stickPointerId = null;
+  touchFireActive = false;
+  const knob = document.getElementById("touchKnob");
+  if (knob) knob.style.transform = "translate(0px, 0px)";
+}
+
+function getMoveVector() {
+  let dx = stickDx;
+  let dy = stickDy;
+  if (keys["arrowleft"] || keys["a"]) dx -= 1;
+  if (keys["arrowright"] || keys["d"]) dx += 1;
+  if (keys["arrowup"] || keys["w"]) dy -= 1;
+  if (keys["arrowdown"] || keys["s"]) dy += 1;
+
+  const mag = Math.hypot(dx, dy);
+  if (mag > 1) {
+    dx /= mag;
+    dy /= mag;
+  }
+  return { dx, dy };
+}
+
 function checkScoreMilestones() {
-  const milestones = Math.floor(score / 1000);
-  if (milestones > lastThousandMilestone) {
-    const diff = milestones - lastThousandMilestone;
-    lastThousandMilestone = milestones;
+  const hundreds = Math.floor(score / 100);
+  const thousands = Math.floor(score / 1000);
 
-    gems += diff;
-    matchGemsEarned += diff;
-    const gainedXp = diff * 10;
-    matchXpEarned += gainedXp;
+  let gainedXp = 0;
+  let gainedGems = 0;
 
+  if (hundreds > lastHundredMilestone) {
+    const diffXp = hundreds - lastHundredMilestone;
+    lastHundredMilestone = hundreds;
+    gainedXp += diffXp;
+    matchXpEarned += diffXp;
+  }
+
+  if (thousands > lastThousandMilestone) {
+    const diffGems = thousands - lastThousandMilestone;
+    lastThousandMilestone = thousands;
+    gems += diffGems;
+    gainedGems += diffGems;
+    matchGemsEarned += diffGems;
+  }
+
+  if (gainedXp > 0 || gainedGems > 0) {
     const lvlRes = grantAccountXp(gainedXp);
     saveData();
 
-    let extraTxt = "";
-    if (lvlRes.levelsGained > 0) {
-      extraTxt += ` · ¡NV.${accountLevel}! (+${lvlRes.levelsGained}💎 nivel)`;
-    }
-    if (lvlRes.bonusCoins > 0) {
-      extraTxt += ` +${lvlRes.bonusCoins}🪙`;
-    }
-    if (lvlRes.newSkins.length > 0) {
-      extraTxt += ` · Skin: ${lvlRes.newSkins.join(", ")}`;
-    }
-    message = `+${diff}💎 y +${gainedXp} XP por 1000 pts${extraTxt}`;
-    messageUntil = Date.now() + 2600;
+    const parts = [];
+    if (gainedXp > 0) parts.push(`+${gainedXp} XP`);
+    if (gainedGems > 0) parts.push(`+${gainedGems}💎`);
+    if (lvlRes.levelsGained > 0) parts.push(`¡NV.${accountLevel}!`);
+    if (lvlRes.bonusGems > 0) parts.push(`+${lvlRes.bonusGems}💎 (10 nv)`);
+    if (lvlRes.bonusCoins > 0) parts.push(`+${lvlRes.bonusCoins}🪙`);
+    if (lvlRes.newSkins.length > 0) parts.push(`Skin: ${lvlRes.newSkins.join(", ")}`);
+
+    message = parts.join(" · ");
+    messageUntil = Date.now() + 2400;
   }
 }
 
@@ -918,6 +1082,21 @@ function updatePanel() {
   document.getElementById("lives").classList.toggle("hidden", isFreeMove);
   document.getElementById("hpWrap").classList.toggle("hidden", !isFreeMove);
   document.getElementById("lives").textContent = "VIDAS: " + lives;
+
+  const bombBtn = document.getElementById("btnUseWaveBomb");
+  if (bombBtn) {
+    bombBtn.classList.toggle("hidden", !isWaves);
+    bombBtn.textContent = `💣 BOMBA NEÓN (${waveNeonBombs || 0})`;
+    bombBtn.disabled = !(waveNeonBombs > 0) || isPausedForModal();
+  }
+
+  const touchBombBtn = document.getElementById("touchBombBtn");
+  if (touchBombBtn) {
+    const showTouchBomb = isWaves && (waveNeonBombs || 0) > 0;
+    touchBombBtn.classList.toggle("hidden", !showTouchBomb);
+    touchBombBtn.textContent = `💣 BOMBA (${waveNeonBombs || 0})`;
+    touchBombBtn.disabled = isPausedForModal();
+  }
 
   if (isFreeMove && player) {
     const pct = Math.max(0, Math.min(100, (player.hp / player.maxHp) * 100));
@@ -939,16 +1118,20 @@ function updatePanel() {
     powers.push("ESCUDO " + rem + "s");
   }
   if (!isFreeMove && Date.now() < shieldUntil) powers.push("ESCUDO");
-  if (isFreeMove && extraBulletsFFA > 0) powers.push("+" + extraBulletsFFA + " BALAS");
+  const totalExtra = (extraBulletsFFA || 0) + (isWaves ? (waveBonusBullets || 0) : 0);
+  if (totalExtra > 0) powers.push("+" + totalExtra + " BALAS");
+  if (isWaves && waveNeonBombs > 0) powers.push(waveNeonBombs + " BOMBA(S)");
   if (Date.now() < tripleUntil) powers.push("TRIPLE");
   if (Date.now() < speedUntil) powers.push("RAPIDEZ");
 
   document.getElementById("powerStatus").textContent =
     "PODER: " + (powers.length ? powers.join(" + ") : "NINGUNO");
 
-  document.getElementById("activeControls").textContent = isFreeMove
-    ? "WASD / FLECHAS: MOVERSE · RATÓN: APUNTAR · CLIC / ESPACIO: DISPARAR"
-    : "WASD / FLECHAS: MOVERSE | ESPACIO: DISPARAR";
+  document.getElementById("activeControls").textContent = isWaves
+    ? "STICK / WASD: MOVERSE · BOTÓN / CLIC / ESPACIO: DISPARAR · B / BOTÓN: BOMBA"
+    : isFreeMove
+      ? "STICK / WASD: MOVERSE · RATÓN / TÁCTIL: APUNTAR · BOTÓN / CLIC / ESPACIO: DISPARAR"
+      : "STICK / WASD / FLECHAS: MOVERSE · BOTÓN / ESPACIO: DISPARAR";
 }
 
 function createBot(name, index) {
@@ -989,9 +1172,13 @@ function initFFA() {
   kills = 0;
   nextUpgradeKills = 5;
   choosingUpgrade = false;
+  choosingBossReward = false;
   extraBulletsFFA = 0;
+  waveBonusBullets = 0;
+  waveNeonBombs = 0;
   ffaShieldUntil = 0;
   document.getElementById("upgradeModal").classList.add("hidden");
+  document.getElementById("bossRewardModal").classList.add("hidden");
 
   bots = [];
   const shuffled = [...botNames].sort(() => Math.random() - 0.5).slice(0, 10);
@@ -1000,18 +1187,16 @@ function initFFA() {
 
 function startWave(num) {
   waveNumber = num;
+  const isBossWave = num % 5 === 0;
   const count = 8 + num * 3;
   waveMonstersToSpawn = count;
-  waveMonstersRemaining = count;
+  waveMonstersRemaining = count + (isBossWave ? 1 : 0);
   waveSpawnTimer = 0;
-  waveBossSpawnedForCurrent = false;
-  waveBossActive = false;
+  waveBossActive = isBossWave;
 
-  if (num % 10 === 0) {
-    waveBossActive = true;
-    waveMonstersRemaining += 1;
+  if (isBossWave) {
     spawnWaveBoss(num);
-    message = `⚠️ ¡OLEADA ${num} - JEFE APARECE!`;
+    message = `⚠️ ¡OLEADA ${num} - BOSS DE OLEADA!`;
   } else {
     message = `🌊 ¡OLEADA ${num}! (+${num - 1} vida/fuerza)`;
   }
@@ -1036,9 +1221,14 @@ function initWaves() {
   bots = [];
   kills = 0;
   choosingUpgrade = false;
+  choosingBossReward = false;
+  pendingWaveUpgradeAfterBoss = false;
   extraBulletsFFA = 0;
+  waveBonusBullets = 0;
+  waveNeonBombs = 0;
   ffaShieldUntil = 0;
   document.getElementById("upgradeModal").classList.add("hidden");
+  document.getElementById("bossRewardModal").classList.add("hidden");
   startWave(1);
 }
 
@@ -1050,14 +1240,12 @@ function spawnWaveMonster(wNum) {
   else if (roll < 0.62) type = "zigzag";
 
   const size = type === "tank" ? 38 : 30;
-  // Aparece en un punto alejado del jugador dentro del mundo
   let sx = 120 + Math.random() * (WORLD_W - 240);
   let sy = 120 + Math.random() * (WORLD_H - 240);
   if (Math.hypot(sx - player.x, sy - player.y) < 340) {
     sx = sx < WORLD_W / 2 ? Math.min(WORLD_W - 120, sx + 500) : Math.max(120, sx - 500);
   }
 
-  // Más vida y más fuerte en cada oleada
   const baseHp = type === "tank" ? 60 : (type === "normal" ? 30 : 24);
   const scaledHp = Math.round(baseHp + (wNum - 1) * (type === "tank" ? 28 : 14));
   const baseSpeed = type === "fast" ? 2.4 : (type === "tank" ? 1.15 : 1.55);
@@ -1084,10 +1272,11 @@ function spawnWaveMonster(wNum) {
 }
 
 function spawnWaveBoss(wNum) {
-  const variant = (Math.floor(wNum / 10) - 1) % 3;
+  const bossIndex = Math.floor(wNum / 5) - 1;
+  const variant = bossIndex % 3;
   const bossNames = ["NÚCLEO PRISMA", "ACORAZADO VÓRTICE", "LEVIATÁN OMEGA"];
   const bossColors = ["#ff247f", "#b95cff", "#ff7700"];
-  const hp = 260 + (wNum / 10 - 1) * 140;
+  const hp = 240 + bossIndex * 110;
 
   let sx = WORLD_W / 2;
   let sy = Math.max(180, player.y - 420);
@@ -1115,9 +1304,11 @@ function spawnWaveBoss(wNum) {
 function openUpgradeModal(reasonText = "⚡ ¡5 BAJAS CONSECUTIVAS!") {
   choosingUpgrade = true;
   mouseDown = false;
+  resetTouchControls();
   keys = {};
   document.getElementById("upgradeTitle").textContent = reasonText;
   document.getElementById("upgradeModal").classList.remove("hidden");
+  updatePanel();
 }
 
 function applyFFAUpgrade(type) {
@@ -1140,13 +1331,95 @@ function applyFFAUpgrade(type) {
   updatePanel();
 }
 
+function openBossRewardModal(bossNameText = "BOSS") {
+  choosingBossReward = true;
+  mouseDown = false;
+  resetTouchControls();
+  keys = {};
+  document.getElementById("bossRewardTitle").textContent = `👑 ¡${bossNameText} ELIMINADO!`;
+  document.getElementById("bossRewardModal").classList.remove("hidden");
+  updatePanel();
+}
+
+function applyBossMatchPowerUp(rewardType) {
+  if (!player) return;
+  if (rewardType === "hp100") {
+    player.maxHp += 100;
+    player.hp = Math.min(player.maxHp, player.hp + 100);
+    message = "❤️ +100 DE VIDA PARA TODA LA PARTIDA!";
+  } else if (rewardType === "bullets3") {
+    waveBonusBullets += 3;
+    message = "🔫 +3 BALAS EXTRA PARA TODA LA PARTIDA!";
+  } else if (rewardType === "bomb") {
+    waveNeonBombs += 2;
+    message = "💣 +2 BOMBAS NEÓN LISTAS! (PULSA B / BOTÓN)";
+  }
+
+  messageUntil = Date.now() + 2500;
+  choosingBossReward = false;
+  document.getElementById("bossRewardModal").classList.add("hidden");
+  updatePanel();
+
+  if (pendingWaveUpgradeAfterBoss) {
+    pendingWaveUpgradeAfterBoss = false;
+    openUpgradeModal(`⚡ ¡OLEADA ${waveNumber - 1} COMPLETADA!`);
+  }
+}
+
+function triggerWaveNeonBomb() {
+  if (!started || currentMode !== "waves" || isPausedForModal() || waveNeonBombs <= 0) return;
+
+  waveNeonBombs -= 1;
+  explosion(player.x, player.y);
+
+  for (let i = ffaBullets.length - 1; i >= 0; i--) {
+    const b = ffaBullets[i];
+    if (b.owner === "enemy" && Math.hypot(b.x - player.x, b.y - player.y) < 520) {
+      ffaBullets.splice(i, 1);
+    }
+  }
+
+  for (let e of enemies) {
+    if (e.dead) continue;
+    const ecx = e.x + e.size / 2;
+    const ecy = e.y + e.size / 2;
+    const dist = Math.hypot(ecx - player.x, ecy - player.y);
+
+    if (dist < 560) {
+      explosion(ecx, ecy);
+      if (e.type === "boss") {
+        e.hp -= 180;
+        if (e.hp <= 0) {
+          e.dead = true;
+          waveMonstersRemaining = Math.max(0, waveMonstersRemaining - 1);
+          score += 250;
+          checkScoreMilestones();
+          openBossRewardModal(e.bossName || "BOSS");
+        }
+      } else {
+        e.dead = true;
+        waveMonstersRemaining = Math.max(0, waveMonstersRemaining - 1);
+        score += 20 + waveNumber * 5;
+        checkScoreMilestones();
+      }
+    }
+  }
+
+  enemies = enemies.filter(e => !e.dead);
+  message = "💥 ¡BOMBA NEÓN DETONADA!";
+  messageUntil = Date.now() + 1800;
+  updatePanel();
+}
+
 function resetGame() {
   bullets = [];
   enemies = [];
   particles = [];
   powerUps = [];
+  resetTouchControls();
 
   score = 0;
+  lastHundredMilestone = 0;
   lastThousandMilestone = 0;
   matchGemsEarned = 0;
   matchXpEarned = 0;
@@ -1156,7 +1429,12 @@ function resetGame() {
   gameOver = false;
   started = true;
   choosingUpgrade = false;
+  choosingBossReward = false;
+  pendingWaveUpgradeAfterBoss = false;
+  waveBonusBullets = 0;
+  waveNeonBombs = 0;
   document.getElementById("upgradeModal").classList.add("hidden");
+  document.getElementById("bossRewardModal").classList.add("hidden");
 
   frame = 0;
   lastShot = 0;
@@ -1196,34 +1474,141 @@ function restartGame() {
 function returnToMenu() {
   started = false;
   choosingUpgrade = false;
+  choosingBossReward = false;
+  resetTouchControls();
   document.getElementById("upgradeModal").classList.add("hidden");
+  document.getElementById("bossRewardModal").classList.add("hidden");
   showScreen("mainMenu");
 }
 
 document.addEventListener("keydown", e => {
-  keys[e.key.toLowerCase()] = true;
+  const k = e.key.toLowerCase();
+  keys[k] = true;
   if (e.code === "Space") e.preventDefault();
-  if (gameOver && e.key.toLowerCase() === "r") restartGame();
+  if (k === "b" && started && currentMode === "waves" && !isPausedForModal()) {
+    triggerWaveNeonBomb();
+  }
+  if (gameOver && k === "r") restartGame();
 });
 
 document.addEventListener("keyup", e => {
   keys[e.key.toLowerCase()] = false;
 });
 
-canvas.addEventListener("mousemove", e => {
+function updatePointerAimFromClient(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
   const scaleX = canvas.width / rect.width;
   const scaleY = canvas.height / rect.height;
-  mouseScreenX = (e.clientX - rect.left) * scaleX;
-  mouseScreenY = (e.clientY - rect.top) * scaleY;
+  mouseScreenX = (clientX - rect.left) * scaleX;
+  mouseScreenY = (clientY - rect.top) * scaleY;
+}
+
+canvas.addEventListener("mousemove", e => {
+  updatePointerAimFromClient(e.clientX, e.clientY);
 });
 
 canvas.addEventListener("mousedown", e => {
-  if (e.button === 0) mouseDown = true;
+  if (e.button === 0) {
+    updatePointerAimFromClient(e.clientX, e.clientY);
+    mouseDown = true;
+  }
 });
 
 window.addEventListener("mouseup", e => {
   if (e.button === 0) mouseDown = false;
+});
+
+canvas.addEventListener("touchstart", e => {
+  if (!started || isPausedForModal()) return;
+  if (e.touches.length > 0) {
+    const t = e.touches[0];
+    updatePointerAimFromClient(t.clientX, t.clientY);
+    if (currentMode === "ffa" || currentMode === "waves") {
+      mouseDown = true;
+    }
+  }
+}, { passive: true });
+
+canvas.addEventListener("touchmove", e => {
+  if (!started || isPausedForModal()) return;
+  if (e.touches.length > 0) {
+    const t = e.touches[0];
+    updatePointerAimFromClient(t.clientX, t.clientY);
+  }
+}, { passive: true });
+
+canvas.addEventListener("touchend", () => {
+  if (currentMode === "ffa" || currentMode === "waves") {
+    mouseDown = false;
+  }
+}, { passive: true });
+
+// STICK TÁCTIL Y BOTÓN DISPARAR
+const stickBase = document.getElementById("touchStick");
+const stickKnob = document.getElementById("touchKnob");
+const touchFireBtn = document.getElementById("touchFireBtn");
+
+function updateStickFromPoint(clientX, clientY) {
+  const rect = stickBase.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const maxRadius = rect.width * 0.36;
+
+  let vx = clientX - cx;
+  let vy = clientY - cy;
+  const dist = Math.hypot(vx, vy);
+
+  if (dist > maxRadius) {
+    vx = (vx / dist) * maxRadius;
+    vy = (vy / dist) * maxRadius;
+  }
+
+  stickDx = vx / maxRadius;
+  stickDy = vy / maxRadius;
+  stickKnob.style.transform = `translate(${vx.toFixed(1)}px, ${vy.toFixed(1)}px)`;
+}
+
+stickBase.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  stickPointerId = e.pointerId;
+  stickBase.setPointerCapture(e.pointerId);
+  updateStickFromPoint(e.clientX, e.clientY);
+});
+
+stickBase.addEventListener("pointermove", e => {
+  if (e.pointerId !== stickPointerId) return;
+  e.preventDefault();
+  updateStickFromPoint(e.clientX, e.clientY);
+});
+
+function releaseStick(e) {
+  if (e.pointerId !== stickPointerId) return;
+  stickPointerId = null;
+  stickDx = 0;
+  stickDy = 0;
+  stickKnob.style.transform = "translate(0px, 0px)";
+}
+
+stickBase.addEventListener("pointerup", releaseStick);
+stickBase.addEventListener("pointercancel", releaseStick);
+
+touchFireBtn.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  touchFireActive = true;
+});
+
+touchFireBtn.addEventListener("pointerup", e => {
+  e.preventDefault();
+  touchFireActive = false;
+});
+
+touchFireBtn.addEventListener("pointercancel", () => {
+  touchFireActive = false;
+});
+
+touchFireBtn.addEventListener("pointerleave", () => {
+  touchFireActive = false;
 });
 
 function drawBackground(offsetX = 0, offsetY = 0, worldMode = false) {
@@ -1919,7 +2304,10 @@ function finishGame() {
   gameOver = true;
   started = false;
   choosingUpgrade = false;
+  choosingBossReward = false;
+  resetTouchControls();
   document.getElementById("upgradeModal").classList.add("hidden");
+  document.getElementById("bossRewardModal").classList.add("hidden");
 
   let earnedCoins = currentMode === "ffa"
     ? kills * 15 + Math.floor(score / 25)
@@ -1945,18 +2333,11 @@ function finishGame() {
 }
 
 function updateWaves() {
-  if (!choosingUpgrade) {
-    const moveSpeed = Date.now() < speedUntil ? 7.5 : 4.8;
-    let dx = 0, dy = 0;
-    if (keys["arrowleft"] || keys["a"]) dx -= 1;
-    if (keys["arrowright"] || keys["d"]) dx += 1;
-    if (keys["arrowup"] || keys["w"]) dy -= 1;
-    if (keys["arrowdown"] || keys["s"]) dy += 1;
+  const paused = isPausedForModal();
 
-    if (dx !== 0 && dy !== 0) {
-      dx *= Math.SQRT1_2;
-      dy *= Math.SQRT1_2;
-    }
+  if (!paused) {
+    const moveSpeed = Date.now() < speedUntil ? 7.5 : 4.8;
+    const { dx, dy } = getMoveVector();
 
     player.x = Math.max(24, Math.min(WORLD_W - 24, player.x + dx * moveSpeed));
     player.y = Math.max(24, Math.min(WORLD_H - 24, player.y + dy * moveSpeed));
@@ -1964,13 +2345,17 @@ function updateWaves() {
     camX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
     camY = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
 
-    const worldMouseX = mouseScreenX + camX;
-    const worldMouseY = mouseScreenY + camY;
-    player.angle = Math.atan2(worldMouseY - player.y, worldMouseX - player.x);
+    if (Math.hypot(stickDx, stickDy) > 0.22) {
+      player.angle = Math.atan2(stickDy, stickDx);
+    } else {
+      const worldMouseX = mouseScreenX + camX;
+      const worldMouseY = mouseScreenY + camY;
+      player.angle = Math.atan2(worldMouseY - player.y, worldMouseX - player.x);
+    }
 
     const fireCooldown = Date.now() < speedUntil ? 130 : 200;
-    if ((mouseDown || keys[" "]) && Date.now() - lastShot > fireCooldown) {
-      let totalBullets = 1 + extraBulletsFFA;
+    if ((mouseDown || touchFireActive || keys[" "]) && Date.now() - lastShot > fireCooldown) {
+      let totalBullets = 1 + extraBulletsFFA + waveBonusBullets;
       if (Date.now() < tripleUntil) totalBullets += 2;
 
       const spreadStep = 0.11;
@@ -1990,7 +2375,6 @@ function updateWaves() {
       lastShot = Date.now();
     }
 
-    // Spawnear monstruos de la oleada actual
     if (waveMonstersToSpawn > 0) {
       waveSpawnTimer--;
       if (waveSpawnTimer <= 0) {
@@ -2000,7 +2384,6 @@ function updateWaves() {
       }
     }
 
-    // Actualizar enemigos de la oleada
     for (let e of enemies) {
       if (e.dead) continue;
 
@@ -2055,12 +2438,10 @@ function updateWaves() {
       e.x = Math.max(20, Math.min(WORLD_W - e.size - 20, e.x));
       e.y = Math.max(20, Math.min(WORLD_H - e.size - 20, e.y));
 
-      // Colisión cuerpo a cuerpo con el jugador
       if (Math.hypot(player.x - (e.x + e.size / 2), player.y - (e.y + e.size / 2)) < e.size / 2 + 16) {
         if (Date.now() >= ffaShieldUntil) {
           player.hp -= e.contactDmg;
           explosion(player.x, player.y);
-          // Empuje suave para evitar daño múltiple instantáneo
           const pushAng = Math.atan2(player.y - (e.y + e.size / 2), player.x - (e.x + e.size / 2));
           player.x = Math.max(24, Math.min(WORLD_W - 24, player.x + Math.cos(pushAng) * 28));
           player.y = Math.max(24, Math.min(WORLD_H - 24, player.y + Math.sin(pushAng) * 28));
@@ -2088,7 +2469,7 @@ function updateWaves() {
 
   for (let i = ffaBullets.length - 1; i >= 0; i--) {
     const bul = ffaBullets[i];
-    if (!choosingUpgrade) {
+    if (!paused) {
       bul.x += bul.vx;
       bul.y += bul.vy;
       bul.life--;
@@ -2105,7 +2486,7 @@ function updateWaves() {
     ctx.fill();
     ctx.restore();
 
-    if (choosingUpgrade) continue;
+    if (paused) continue;
 
     let hitSomething = false;
 
@@ -2140,9 +2521,15 @@ function updateWaves() {
             e.dead = true;
             explosion(ecx, ecy);
             waveMonstersRemaining = Math.max(0, waveMonstersRemaining - 1);
-            score += e.type === "boss" ? 250 : 20 + waveNumber * 5;
+            const wasBoss = e.type === "boss";
+            const bossLabel = e.bossName || "BOSS";
+            score += wasBoss ? 250 : 20 + waveNumber * 5;
             checkScoreMilestones();
             updatePanel();
+
+            if (wasBoss) {
+              openBossRewardModal(bossLabel);
+            }
           }
           break;
         }
@@ -2157,19 +2544,16 @@ function updateWaves() {
   enemies = enemies.filter(e => !e.dead);
   updateParticles(camX, camY);
 
-  // Comprobar si termina la oleada actual
-  if (!choosingUpgrade && waveMonstersToSpawn === 0 && enemies.length === 0) {
+  if (!isPausedForModal() && waveMonstersToSpawn === 0 && enemies.length === 0) {
     const completedWave = waveNumber;
     const nextWave = completedWave + 1;
     startWave(nextWave);
 
-    // Cada 2 oleadas aparece el selector de mejora igual que al matar a 5 en FFA
     if (completedWave % 2 === 0) {
       openUpgradeModal(`⚡ ¡OLEADA ${completedWave} COMPLETADA!`);
     }
   }
 
-  // Minimapa a la derecha
   const mmW = 110, mmH = 82, mmX = canvas.width - mmW - 10, mmY = 10;
   ctx.save();
   ctx.fillStyle = "rgba(8, 5, 28, 0.8)";
@@ -2201,16 +2585,7 @@ function updateWaves() {
 function updateFFA() {
   if (!choosingUpgrade) {
     const moveSpeed = Date.now() < speedUntil ? 7.5 : 4.8;
-    let dx = 0, dy = 0;
-    if (keys["arrowleft"] || keys["a"]) dx -= 1;
-    if (keys["arrowright"] || keys["d"]) dx += 1;
-    if (keys["arrowup"] || keys["w"]) dy -= 1;
-    if (keys["arrowdown"] || keys["s"]) dy += 1;
-
-    if (dx !== 0 && dy !== 0) {
-      dx *= Math.SQRT1_2;
-      dy *= Math.SQRT1_2;
-    }
+    const { dx, dy } = getMoveVector();
 
     player.x = Math.max(24, Math.min(WORLD_W - 24, player.x + dx * moveSpeed));
     player.y = Math.max(24, Math.min(WORLD_H - 24, player.y + dy * moveSpeed));
@@ -2218,12 +2593,16 @@ function updateFFA() {
     camX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
     camY = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
 
-    const worldMouseX = mouseScreenX + camX;
-    const worldMouseY = mouseScreenY + camY;
-    player.angle = Math.atan2(worldMouseY - player.y, worldMouseX - player.x);
+    if (Math.hypot(stickDx, stickDy) > 0.22) {
+      player.angle = Math.atan2(stickDy, stickDx);
+    } else {
+      const worldMouseX = mouseScreenX + camX;
+      const worldMouseY = mouseScreenY + camY;
+      player.angle = Math.atan2(worldMouseY - player.y, worldMouseX - player.x);
+    }
 
     const fireCooldown = Date.now() < speedUntil ? 130 : 200;
-    if ((mouseDown || keys[" "]) && Date.now() - lastShot > fireCooldown) {
+    if ((mouseDown || touchFireActive || keys[" "]) && Date.now() - lastShot > fireCooldown) {
       let totalBullets = 1 + extraBulletsFFA;
       if (Date.now() < tripleUntil) totalBullets += 2;
 
@@ -2463,15 +2842,14 @@ function update() {
   }
 
   let movement = Date.now() < speedUntil ? 8 : 5;
-  if (keys["arrowleft"] || keys["a"]) player.x -= movement;
-  if (keys["arrowright"] || keys["d"]) player.x += movement;
-  if (keys["arrowup"] || keys["w"]) player.y -= movement;
-  if (keys["arrowdown"] || keys["s"]) player.y += movement;
+  const { dx, dy } = getMoveVector();
+  player.x += dx * movement;
+  player.y += dy * movement;
 
   player.x = Math.max(0, Math.min(570, player.x));
   player.y = Math.max(0, Math.min(420, player.y));
 
-  if (keys[" "] && Date.now() - lastShot > 220) {
+  if ((keys[" "] || touchFireActive) && Date.now() - lastShot > 220) {
     if (Date.now() < tripleUntil) {
       bullets.push({ x: player.x + 2, y: player.y });
       bullets.push({ x: player.x + 13, y: player.y });
